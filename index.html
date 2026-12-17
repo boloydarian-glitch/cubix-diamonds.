@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CUBIX DIAMONDS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#e8f7ff;color:#123451}
+header{
+background:linear-gradient(135deg,#079cff,#72d8ff);
+color:white;text-align:center;padding:30px 15px;
+border-radius:0 0 28px 28px
+}
+.logo{font-size:35px;font-weight:900}
+.container{max-width:650px;margin:20px auto;padding:15px}
+h2{text-align:center;color:#087fc4}
+.card{background:white;padding:20px;border-radius:18px;
+margin-bottom:18px;box-shadow:0 5px 18px #acd8ed}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.package{border:2px solid #b6e7ff;border-radius:14px;
+padding:16px 8px;text-align:center;cursor:pointer;background:#f6fcff}
+.package.selected{border-color:#008fe0;background:#d9f2ff}
+.package strong{display:block;font-size:19px;color:#087fc4}
+.price{font-weight:bold;margin-top:8px}
+input{width:100%;padding:14px;border:2px solid #c7e9fa;
+border-radius:12px;margin:8px 0 15px;font-size:16px}
+label{font-weight:bold}
+button{width:100%;padding:16px;background:#079be9;
+color:white;border:0;border-radius:13px;font-size:17px;
+font-weight:bold;cursor:pointer}
+.note{text-align:center;color:#53748b;font-size:13px}
+footer{text-align:center;padding:25px;color:#53748b}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">💎 CUBIX DIAMONDS</div>
+<p>¡Tus diamantes de Free Fire al mejor precio!</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>💎 Elige tus diamantes</h2>
+<div class="grid">
+
+<div class="package" onclick="choose(this,'110',220)">
+<strong>110 💎</strong><div class="price">220 SM</div>
+</div>
+
+<div class="package" onclick="choose(this,'220',450)">
+<strong>220 💎</strong><div class="price">450 SM</div>
+</div>
+
+<div class="package" onclick="choose(this,'341',700)">
+<strong>341 💎</strong><div class="price">700 SM</div>
+</div>
+
+<div class="package" onclick="choose(this,'572',1060)">
+<strong>572 💎</strong><div class="price">1060 SM</div>
+</div>
+
+<div class="package" onclick="choose(this,'1166',2120)">
+<strong>1166 💎</strong><div class="price">2120 SM</div>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<h2>📋 Datos del pedido</h2>
+
+<label>ID de Free Fire</label>
+<input id="player" type="text" placeholder="Introduce tu ID">
+
+<label>Nombre del jugador</label>
+<input id="name" type="text" placeholder="Tu nombre">
+
+<label>Método de pago</label>
+<input value="Saldo móvil" disabled>
+
+<h2 id="total">Total: Selecciona un paquete</h2>
+
+<button onclick="order()">📲 REALIZAR PEDIDO</button>
+
+<p class="note">Tu pedido será enviado por WhatsApp para confirmación.</p>
+</div>
+
+<div class="card">
+<h2>💙 ¿Cómo comprar?</h2>
+<p>1. Selecciona tus diamantes.</p>
+<p>2. Introduce tu ID de Free Fire.</p>
+<p>3. Completa tus datos.</p>
+<p>4. Envía el pedido por WhatsApp.</p>
+<p>5. Espera la confirmación.</p>
+</div>
+
+</div>
+
+<footer>
+CUBIX DIAMONDS 💎<br>
+Gracias por confiar en nosotros.
+</footer>
+
+<script>
+let diamonds='';
+let price=0;
+
+function choose(element,amount,cost){
+document.querySelectorAll('.package').forEach(p=>{
+p.classList.remove('selected');
+});
+element.classList.add('selected');
+diamonds=amount;
+price=cost;
+document.getElementById('total').textContent='Total: '+price+' SM';
+}
+
+function order(){
+const player=document.getElementById('player').value.trim();
+const name=document.getElementById('name').value.trim();
+
+if(!diamonds){
+alert('Selecciona un paquete de diamantes');
+return;
+}
+
+if(!player){
+alert('Introduce tu ID de Free Fire');
+return;
+}
+
+const message=
+'💎 NUEVO PEDIDO - CUBIX DIAMONDS\n\n'+
+'Jugador: '+name+'\n'+
+'ID Free Fire: '+player+'\n'+
+'Diamantes: '+diamonds+'\n'+
+'Precio: '+price+' SM\n'+
+'Pago: Saldo móvil\n\n'+
+'Solicito confirmar mi pedido.';
+
+window.open(
+'https://wa.me/5358748860?text='+
+encodeURIComponent(message),
+'_blank'
+);
+}
+</script>
+
+</body>
+</html>
